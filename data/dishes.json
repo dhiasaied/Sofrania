@@ -1,0 +1,453 @@
+{
+    "dishes": [
+        {
+            "slug": "couscous",
+            "name": "Couscous tunisien",
+            "arabic": "كسكسي",
+            "course": "Main",
+            "region": "Across Tunisia",
+            "tagline": "The Friday table, steamed twice.",
+            "description": "Hand-rolled semolina steamed over a fragrant red broth, crowned with slow-braised lamb, chickpeas, pumpkin, carrots, courgette and a whole roasted pepper. Spooned with harissa and shared from one wide clay gsaa.",
+            "ingredients": [
+                "Semolina",
+                "Lamb shoulder",
+                "Chickpeas",
+                "Pumpkin",
+                "Courgette",
+                "Harissa"
+            ],
+            "heat": 2,
+            "time": "2 h 30",
+            "image": "images/dishes/couscous.webp",
+            "crop": {
+                "x": 0.5,
+                "y": 0.52,
+                "r": 0.37
+            },
+            "vessel": "gsaa",
+            "food": "mound",
+            "garnish": [
+                "chickpeas",
+                "pepper"
+            ],
+            "accent": "#c8572d"
+        },
+        {
+            "slug": "lablabi",
+            "name": "Lablabi",
+            "arabic": "لبلابي",
+            "course": "Street food",
+            "region": "Tunis",
+            "tagline": "Winter mornings in a clay bowl.",
+            "description": "Torn day-old bread drowned in a cumin-scented chickpea broth, finished with harissa, olive oil, capers, flaked tuna and a soft egg broken in at the counter.",
+            "ingredients": [
+                "Chickpeas",
+                "Stale bread",
+                "Cumin",
+                "Harissa",
+                "Tuna",
+                "Capers"
+            ],
+            "heat": 2,
+            "time": "45 min",
+            "image": "images/dishes/lablabi.webp",
+            "crop": {
+                "x": 0.48,
+                "y": 0.47,
+                "r": 0.39
+            },
+            "vessel": "bowl",
+            "food": "soup",
+            "garnish": [
+                "chickpeas"
+            ],
+            "accent": "#d0662f"
+        },
+        {
+            "slug": "ojja",
+            "name": "Ojja",
+            "arabic": "عجة",
+            "course": "Main",
+            "region": "Across Tunisia",
+            "tagline": "Eggs poached in pepper fire.",
+            "description": "Tomatoes, sweet and hot peppers and garlic cooked down with harissa and caraway, merguez browned in the sauce, then eggs cracked in and left to set. Eaten straight from the pan with crusty bread.",
+            "ingredients": [
+                "Eggs",
+                "Merguez",
+                "Tomatoes",
+                "Peppers",
+                "Garlic",
+                "Caraway"
+            ],
+            "heat": 3,
+            "time": "30 min",
+            "image": "images/dishes/ojja.webp",
+            "crop": {
+                "x": 0.525,
+                "y": 0.53,
+                "r": 0.33,
+                "ry": 0.165
+            },
+            "vessel": "skillet",
+            "food": "soup",
+            "garnish": [],
+            "accent": "#d8452b"
+        },
+        {
+            "slug": "kafteji",
+            "name": "Kafteji",
+            "arabic": "كفتاجي",
+            "course": "Street food",
+            "region": "Tunis",
+            "tagline": "Fried, chopped, and loved loudly.",
+            "description": "Peppers, tomatoes, potatoes, pumpkin and egg fried one by one, then chopped together on a wooden board with harissa. Topped with parsley and red onion and served warm in a deep plate.",
+            "ingredients": [
+                "Peppers",
+                "Potatoes",
+                "Pumpkin",
+                "Eggs",
+                "Tomatoes",
+                "Parsley"
+            ],
+            "heat": 2,
+            "time": "40 min",
+            "image": "images/dishes/kafteji.webp",
+            "crop": {
+                "x": 0.5,
+                "y": 0.51,
+                "r": 0.34
+            },
+            "vessel": "plate",
+            "food": "mound",
+            "garnish": [],
+            "accent": "#b9782f"
+        },
+        {
+            "slug": "brik",
+            "name": "Brik à l'œuf",
+            "arabic": "بريك",
+            "course": "Starter",
+            "region": "Across Tunisia",
+            "tagline": "Crack it open, catch the yolk.",
+            "description": "A sheet of paper-thin malsouka folded around a raw egg, tuna, capers and parsley, fried until it shatters. The trick is eating it by hand before the runny yolk escapes.",
+            "ingredients": [
+                "Malsouka pastry",
+                "Egg",
+                "Tuna",
+                "Capers",
+                "Parsley",
+                "Lemon"
+            ],
+            "heat": 0,
+            "time": "15 min",
+            "image": "images/dishes/brik.png",
+            "crop": {
+                "x": 0.55,
+                "y": 0.5,
+                "r": 0.4
+            },
+            "vessel": "plate",
+            "food": "brik",
+            "garnish": [],
+            "accent": "#d79a3c"
+        },
+        {
+            "slug": "mloukhia",
+            "name": "Mloukhia",
+            "arabic": "ملوخية",
+            "course": "Main",
+            "region": "Across Tunisia",
+            "tagline": "Seven hours to turn green to black.",
+            "description": "Dried jute-leaf powder fried in olive oil, then simmered for hours with beef, garlic and bay until the sauce turns glossy and nearly black. Made for the new year, wished for a green year ahead.",
+            "ingredients": [
+                "Jute leaf powder",
+                "Beef",
+                "Olive oil",
+                "Garlic",
+                "Bay leaf",
+                "Green chili"
+            ],
+            "heat": 1,
+            "time": "7 h",
+            "image": "images/dishes/mloukhia.webp",
+            "crop": {
+                "x": 0.547,
+                "y": 0.386,
+                "r": 0.295,
+                "ry": 0.168
+            },
+            "vessel": "plate",
+            "food": "soup",
+            "garnish": [
+                "chili"
+            ],
+            "accent": "#4b5a2d"
+        },
+        {
+            "slug": "makrouna",
+            "name": "Makrouna",
+            "arabic": "مقرونة",
+            "course": "Main",
+            "region": "Across Tunisia",
+            "tagline": "Sunday pasta, the Tunisian way.",
+            "description": "Short pasta tossed in a thick tomato and harissa sauce in which beef has slowly braised, perfumed with garlic and tabel spices and topped with a soft roasted green chili.",
+            "ingredients": [
+                "Short pasta",
+                "Beef",
+                "Tomato paste",
+                "Harissa",
+                "Garlic",
+                "Tabel spice"
+            ],
+            "heat": 2,
+            "time": "1 h 15",
+            "image": "images/dishes/makrouna.webp",
+            "crop": {
+                "x": 0.51,
+                "y": 0.46,
+                "r": 0.4
+            },
+            "vessel": "bowl",
+            "food": "mound",
+            "garnish": [
+                "chili"
+            ],
+            "accent": "#d06a26"
+        },
+        {
+            "slug": "marqa-jelbana",
+            "name": "Marqa Jelbana",
+            "arabic": "مرقة جلبانة",
+            "course": "Main",
+            "region": "Across Tunisia",
+            "tagline": "Spring peas and a red broth.",
+            "description": "A homely stew of fresh green peas and tender lamb, cooked in a tomato and paprika broth with onion and a pinch of caraway. Mopped up with warm tabouna bread.",
+            "ingredients": [
+                "Green peas",
+                "Lamb",
+                "Tomato",
+                "Onion",
+                "Paprika",
+                "Caraway"
+            ],
+            "heat": 1,
+            "time": "1 h",
+            "image": "images/dishes/marqa-jelbana.webp",
+            "crop": {
+                "x": 0.5,
+                "y": 0.49,
+                "r": 0.24
+            },
+            "vessel": "bowl",
+            "food": "soup",
+            "garnish": [
+                "peas"
+            ],
+            "accent": "#b5452a"
+        },
+        {
+            "slug": "mosli",
+            "name": "Mosli",
+            "arabic": "مصلي",
+            "course": "Main",
+            "region": "Across Tunisia",
+            "tagline": "Slow-roasted, golden, garlicky.",
+            "description": "Chicken legs rubbed with garlic, caraway, turmeric and olive oil, roasted on a bed of sliced potatoes until the skin crackles and the potatoes drink every drop of the juices.",
+            "ingredients": [
+                "Chicken legs",
+                "Potatoes",
+                "Garlic",
+                "Caraway",
+                "Turmeric",
+                "Olive oil"
+            ],
+            "heat": 0,
+            "time": "1 h 30",
+            "image": "images/dishes/mosli.webp",
+            "crop": {
+                "x": 0.51,
+                "y": 0.5,
+                "r": 0.53,
+                "ry": 0.3
+            },
+            "vessel": "oval",
+            "food": "tray",
+            "garnish": [],
+            "accent": "#c98a2a"
+        },
+        {
+            "slug": "tajine",
+            "name": "Tajine tunisien",
+            "arabic": "طاجين",
+            "course": "Main",
+            "region": "Across Tunisia",
+            "tagline": "Not a stew: a golden baked slab.",
+            "description": "Unlike its Moroccan namesake, the Tunisian tajine is a baked egg dish: shredded chicken, cheese, parsley and breadcrumbs set in the oven, then cut into thick squares with a caramelised top.",
+            "ingredients": [
+                "Eggs",
+                "Chicken",
+                "Cheese",
+                "Parsley",
+                "Breadcrumbs",
+                "Onion"
+            ],
+            "heat": 0,
+            "time": "1 h",
+            "image": "images/dishes/tajine.webp",
+            "crop": {
+                "x": 0.42,
+                "y": 0.42,
+                "r": 0.3
+            },
+            "vessel": "plate",
+            "food": "slice",
+            "garnish": [],
+            "accent": "#c78f32"
+        },
+        {
+            "slug": "rouz-jerbi",
+            "name": "Rouz Jerbi",
+            "arabic": "رز جربي",
+            "course": "Main",
+            "region": "Djerba",
+            "tagline": "Djerba's steamed island rice.",
+            "description": "Rice tossed with lamb, spinach, chickpeas, tomato and herbs, then steamed in a couscoussier so every grain cooks in the vapour of the meat. A feast dish from the island of Djerba.",
+            "ingredients": [
+                "Rice",
+                "Lamb",
+                "Spinach",
+                "Chickpeas",
+                "Tomato",
+                "Turmeric"
+            ],
+            "heat": 1,
+            "time": "1 h 30",
+            "image": "images/dishes/rouz-jerbi.webp",
+            "crop": {
+                "x": 0.5,
+                "y": 0.56,
+                "r": 0.3
+            },
+            "vessel": "gsaa",
+            "food": "mound",
+            "garnish": [
+                "chickpeas"
+            ],
+            "accent": "#d59a25"
+        },
+        {
+            "slug": "makroudh",
+            "name": "Makroudh",
+            "arabic": "مقروض",
+            "course": "Dessert",
+            "region": "Kairouan",
+            "tagline": "Kairouan's honeyed diamonds.",
+            "description": "Semolina dough wrapped around a date paste scented with cinnamon and orange blossom, cut into diamonds, fried and soaked in honey syrup, then rolled in toasted sesame seeds.",
+            "ingredients": [
+                "Semolina",
+                "Dates",
+                "Honey",
+                "Sesame",
+                "Orange blossom",
+                "Cinnamon"
+            ],
+            "heat": 0,
+            "time": "2 h",
+            "image": "images/dishes/makroudh.webp",
+            "crop": {
+                "x": 0.5,
+                "y": 0.5,
+                "r": 0.45
+            },
+            "vessel": "dessert",
+            "food": "makroudh",
+            "garnish": [],
+            "accent": "#b8661f"
+        },
+        {
+            "slug": "bambalouni",
+            "name": "Bambalouni",
+            "arabic": "بمبالوني",
+            "course": "Dessert",
+            "region": "Sidi Bou Said",
+            "tagline": "Sugar by the sea.",
+            "description": "A soft yeasted ring of dough fried to order, shaken in sugar and handed over on a square of paper. Best eaten hot on the blue-and-white steps of Sidi Bou Said with a mint tea.",
+            "ingredients": [
+                "Flour",
+                "Yeast",
+                "Sugar",
+                "Orange zest",
+                "Frying oil"
+            ],
+            "heat": 0,
+            "time": "2 h",
+            "image": "images/dishes/bambalouni.webp",
+            "crop": {
+                "x": 0.5,
+                "y": 0.5,
+                "r": 0.45
+            },
+            "vessel": "paper",
+            "food": "bambalouni",
+            "garnish": [],
+            "accent": "#d38c39"
+        },
+        {
+            "slug": "kaak-warka",
+            "name": "Kaak Warka",
+            "arabic": "كعك ورقة",
+            "course": "Dessert",
+            "region": "Zaghouan",
+            "tagline": "Rose-water rings from the mountains.",
+            "description": "A melting almond paste perfumed with rose water from Zaghouan, wrapped in a pale, crisp shell of dough and shaped into rings. Offered at weddings with coffee.",
+            "ingredients": [
+                "Almonds",
+                "Rose water",
+                "Sugar",
+                "Flour",
+                "Butter"
+            ],
+            "heat": 0,
+            "time": "3 h",
+            "image": "images/dishes/kaak-warka.webp",
+            "crop": {
+                "x": 0.55,
+                "y": 0.6,
+                "r": 0.35
+            },
+            "vessel": "plate",
+            "food": "kaak",
+            "garnish": [],
+            "accent": "#c9b48a"
+        },
+        {
+            "slug": "assida-zgougou",
+            "name": "Assida Zgougou",
+            "arabic": "عصيدة الزقوقو",
+            "course": "Dessert",
+            "region": "Tunis",
+            "tagline": "The Mouled custard of pine seeds.",
+            "description": "Aleppo pine seeds ground and slowly cooked into a dark, velvety cream, topped with a white custard layer and decorated with almonds, pistachios, hazelnuts and dragées to celebrate the Mouled.",
+            "ingredients": [
+                "Aleppo pine seeds",
+                "Milk",
+                "Custard",
+                "Almonds",
+                "Pistachios",
+                "Hazelnuts"
+            ],
+            "heat": 0,
+            "time": "3 h",
+            "image": "images/dishes/assida-zgougou.webp",
+            "crop": {
+                "x": 0.47,
+                "y": 0.66,
+                "r": 0.26
+            },
+            "vessel": "glass",
+            "food": "cream",
+            "garnish": [],
+            "accent": "#7a4a2a"
+        }
+    ]
+}

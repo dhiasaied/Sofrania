@@ -1,0 +1,234 @@
+{% extends 'base.html.twig' %}
+{% import 'sofrania/_macros.html.twig' as ui %}
+
+{% block title %}{{ initialDish ? initialDish.name ~ ' · ' }}Sofrania · A Tunisian table in 3D{% endblock %}
+
+{% block body %}
+<canvas id="scene" aria-label="Interactive 3D Tunisian table"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+
+{# ---------------------------------------------------------------- loader #}
+<div class="loader" id="loader" role="status" aria-live="polite">
+    <div class="loader__mark" aria-hidden="true"><span></span><span></span><span></span></div>
+    <p class="loader__word">Sofrania</p>
+    <p class="loader__line">Setting the table<span id="loader-pct">0%</span></p>
+    <div class="loader__bar"><i id="loader-bar"></i></div>
+</div>
+
+{# ---------------------------------------------------------------- header #}
+<header class="topbar" id="topbar">
+    <a class="brand" href="{{ path('home') }}" data-scroll="#hero" aria-label="Sofrania home">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14"/><circle cx="16" cy="16" r="8.5"/><circle cx="16" cy="16" r="2.5"/></svg>
+        <span>Sofrania</span>
+    </a>
+    <nav class="topnav" aria-label="Sections">
+        <a href="#chapters" data-scroll="#chapters">The dishes</a>
+        <a href="#sofra" data-scroll="#sofra">La sofra</a>
+        <a href="#menu" data-scroll="#menu">Menu</a>
+        <a href="#reserve" data-scroll="#reserve">Reserve</a>
+    </nav>
+    <button class="tray-btn" id="tray-btn" type="button" aria-haspopup="dialog" aria-controls="tray">
+        <span>My sofra</span><b id="tray-count">0</b>
+    </button>
+</header>
+
+{# chapter rail #}
+<nav class="rail" id="rail" aria-label="Dishes">
+    {% for dish in dishes %}
+        <a href="#dish-{{ dish.slug }}" data-scroll="#dish-{{ dish.slug }}" data-rail="{{ loop.index0 }}" aria-label="{{ dish.name }}"><span>{{ dish.name }}</span></a>
+    {% endfor %}
+</nav>
+
+<main id="main">
+    {# ------------------------------------------------------------ hero #}
+    <section class="hero" id="hero" data-pose="hero">
+        <div class="hero__copy">
+            <p class="eyebrow reveal-hero">A Tunisian table in 3D</p>
+            <h1 class="hero__title" aria-label="Sofrania">
+                {%- for ch in 'Sofrania'|split('') -%}<span class="char"><span>{{ ch }}</span></span>{%- endfor -%}
+            </h1>
+            <p class="hero__lede reveal-hero">Fifteen dishes and desserts from Tunis to Djerba, slow-cooked in clay, fried in olive oil and served on a table you can turn with your hand.</p>
+            <div class="hero__cta reveal-hero">
+                <a class="btn btn--solid" href="#chapters" data-scroll="#chapters">Take a seat</a>
+                <a class="btn btn--ghost" href="#sofra" data-scroll="#sofra">See the whole sofra</a>
+            </div>
+        </div>
+        <div class="hero__meta reveal-hero">
+            <span>15 dishes</span><span>4 desserts</span><span>1 table</span>
+        </div>
+        <div class="scroll-cue" aria-hidden="true"><i></i><span>Scroll</span></div>
+    </section>
+
+    {# ----------------------------------------------------------- intro #}
+    <section class="intro" id="intro" data-pose="intro">
+        <p class="intro__ar" lang="ar" dir="rtl">السفرة</p>
+        <h2 class="intro__title split-words">At a Tunisian <em>sofra</em>, nobody eats alone. The plate turns, the bread is torn, the harissa is passed around.</h2>
+        <p class="intro__note">Drag any dish to turn it. Tap it to see the photograph and the full recipe notes.</p>
+    </section>
+
+    {# --------------------------------------------------------- chapters #}
+    <div class="chapters" id="chapters">
+        {% for dish in dishes %}
+            <section class="dish-chapter {{ loop.index0 is odd ? 'is-right' : 'is-left' }}" id="dish-{{ dish.slug }}" data-index="{{ loop.index0 }}" data-slug="{{ dish.slug }}" style="--accent: {{ dish.accent }}">
+                <article class="dish-card">
+                    <header class="dish-card__head">
+                        <span class="dish-card__num">{{ '%02d'|format(loop.index) }}<i>/{{ dishes|length }}</i></span>
+                        <span class="chip">{{ dish.course }}</span>
+                    </header>
+                    <p class="dish-card__ar" lang="ar" dir="rtl">{{ dish.arabic }}</p>
+                    <h2 class="dish-card__name" data-dish-name>{{ dish.name }}</h2>
+                    <p class="dish-card__tag">{{ dish.tagline }}</p>
+                    <div class="dish-card__body">
+                        <figure class="photo" data-tilt>
+                            <img src="{{ asset(dish.image) }}" alt="{{ dish.name }}, photographed" loading="lazy" decoding="async" data-dish-photo>
+                            <figcaption>{{ dish.region }}</figcaption>
+                        </figure>
+                        <div>
+                            <p class="dish-card__desc">{{ dish.description }}</p>
+                            <ul class="ingredients">
+                                {% for ing in dish.ingredients %}<li>{{ ing }}</li>{% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+                    <footer class="dish-card__foot">
+                        <dl class="facts">
+                            <div><dt>Heat</dt><dd>{{ ui.heat(dish.heat) }}</dd></div>
+                            <div><dt>Time</dt><dd>{{ dish.time }}</dd></div>
+                            <div><dt>From</dt><dd>{{ dish.region }}</dd></div>
+                        </dl>
+                        <div class="dish-card__actions">
+                            <button class="btn btn--solid btn--sm" type="button" data-add="{{ dish.slug }}">Add to my sofra</button>
+                            <button class="btn btn--ghost btn--sm" type="button" data-open="{{ dish.slug }}">Details</button>
+                        </div>
+                    </footer>
+                </article>
+            </section>
+        {% endfor %}
+    </div>
+
+    {# ------------------------------------------------------------ sofra #}
+    <section class="sofra" id="sofra" data-pose="sofra">
+        <div class="sofra__sticky">
+            <div class="sofra__copy">
+                <p class="eyebrow">La sofra</p>
+                <h2 class="section-title">The whole table, <em>at once</em>.</h2>
+                <p class="muted">Drag to turn the table. Hover or tap a dish to lift it.</p>
+            </div>
+            <div class="sofra__label" id="sofra-label" aria-hidden="true"><b></b><span></span></div>
+        </div>
+    </section>
+
+    {# ------------------------------------------------------------- menu #}
+    <section class="menu" id="menu" data-pose="menu">
+        <div class="menu__head">
+            <div>
+                <p class="eyebrow">The menu</p>
+                <h2 class="section-title">Every plate, <em>photographed</em>.</h2>
+            </div>
+            <div class="filters" role="tablist" aria-label="Filter by course">
+                {% for course in ['All', 'Main', 'Street food', 'Starter', 'Dessert'] %}
+                    <button type="button" role="tab" class="filter {{ loop.first ? 'is-active' }}" data-filter="{{ course }}" aria-selected="{{ loop.first ? 'true' : 'false' }}">{{ course }}</button>
+                {% endfor %}
+            </div>
+        </div>
+        <ul class="menu__grid" id="menu-grid">
+            {% for dish in dishes %}
+                <li class="menu-card" data-course="{{ dish.course }}" style="--accent: {{ dish.accent }}">
+                    <button type="button" data-open="{{ dish.slug }}" aria-label="Open {{ dish.name }}">
+                        <span class="menu-card__img"><img src="{{ asset(dish.image) }}" alt="" loading="lazy" decoding="async" data-dish-photo></span>
+                        <span class="menu-card__text">
+                            <span class="menu-card__num">{{ '%02d'|format(loop.index) }}</span>
+                            <span class="menu-card__name">{{ dish.name }}</span>
+                            <span class="menu-card__ar" lang="ar" dir="rtl">{{ dish.arabic }}</span>
+                            <span class="menu-card__course">{{ dish.course }} · {{ dish.region }}</span>
+                        </span>
+                    </button>
+                </li>
+            {% endfor %}
+        </ul>
+    </section>
+
+    {# ---------------------------------------------------------- reserve #}
+    <section class="reserve" id="reserve" data-pose="reserve">
+        <div class="reserve__inner">
+            <div class="reserve__copy">
+                <p class="eyebrow">Reserve</p>
+                <h2 class="section-title">Pull up a chair.</h2>
+                <p class="muted">Book a seating and pre-order from your sofra: the mloukhia needs seven hours, so we like to know.</p>
+            </div>
+            <form class="form" id="reserve-form" novalidate>
+                <label class="field"><span>Name</span><input name="name" autocomplete="name" required maxlength="60" placeholder="Your name"><em data-error="name"></em></label>
+                <div class="form__row">
+                    <label class="field"><span>Guests</span><input name="guests" type="number" min="1" max="12" value="2" required><em data-error="guests"></em></label>
+                    <label class="field"><span>Date</span><input name="date" type="date" required><em data-error="date"></em></label>
+                </div>
+                <fieldset class="field">
+                    <legend>Seating</legend>
+                    <div class="times">
+                        {% for t in ['12:30', '13:30', '19:30', '20:30', '21:30'] %}
+                            <label><input type="radio" name="time" value="{{ t }}" {{ t == '20:30' ? 'checked' }}><span>{{ t }}</span></label>
+                        {% endfor %}
+                    </div>
+                    <em data-error="time"></em>
+                </fieldset>
+                <div class="field">
+                    <span>Pre-order</span>
+                    <div class="preorder" id="preorder"><p class="muted">Nothing yet. Add dishes from the table above.</p></div>
+                    <em data-error="dishes"></em>
+                </div>
+                <button class="btn btn--solid" type="submit">Request the table</button>
+                <p class="form__status" id="form-status" role="status"></p>
+            </form>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p class="footer__word">Sofrania</p>
+        <p class="muted">Couscous, lablabi, ojja, kafteji, brik, mloukhia, makrouna, marqa jelbana, mosli, tajine, rouz jerbi, makroudh, bambalouni, kaak warka, assida zgougou.</p>
+        <p class="muted small">Built with Symfony, Three.js and GSAP. Every 3D model is generated in the browser.</p>
+    </footer>
+</main>
+
+{# ---------------------------------------------------------------- modal #}
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-name" hidden>
+    <div class="modal__scrim" data-close></div>
+    <article class="modal__panel">
+        <button class="modal__close" type="button" data-close aria-label="Close">×</button>
+        <figure class="modal__photo"><img id="modal-img" alt=""></figure>
+        <div class="modal__text">
+            <p class="eyebrow" id="modal-course"></p>
+            <p class="modal__ar" id="modal-ar" lang="ar" dir="rtl"></p>
+            <h3 id="modal-name"></h3>
+            <p class="dish-card__tag" id="modal-tag"></p>
+            <p id="modal-desc"></p>
+            <ul class="ingredients" id="modal-ing"></ul>
+            <dl class="facts" id="modal-facts"></dl>
+            <div class="modal__actions">
+                <button class="btn btn--solid btn--sm" type="button" id="modal-add">Add to my sofra</button>
+                <button class="btn btn--ghost btn--sm" type="button" id="modal-3d">See it in 3D</button>
+            </div>
+            <div class="modal__nav">
+                <button type="button" id="modal-prev" aria-label="Previous dish">←</button>
+                <button type="button" id="modal-next" aria-label="Next dish">→</button>
+            </div>
+        </div>
+    </article>
+</div>
+
+{# ----------------------------------------------------------------- tray #}
+<aside class="tray" id="tray" role="dialog" aria-modal="false" aria-labelledby="tray-title" hidden>
+    <header><h3 id="tray-title">My sofra</h3><button type="button" class="modal__close" data-tray-close aria-label="Close">×</button></header>
+    <ul id="tray-list"></ul>
+    <p class="muted" id="tray-empty">Your table is empty. Add a dish from any chapter.</p>
+    <a class="btn btn--solid" href="#reserve" data-scroll="#reserve" data-tray-close>Reserve with these</a>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/json" id="sofrania-data">{{ {
+    dishes: dishes|map(d => d|merge({ image: asset(d.image) })),
+    initial: initialDish ? initialDish.slug : null,
+    api: { reserve: path('api_reserve') },
+}|json_encode|raw }}</script>
+{% endblock %}
