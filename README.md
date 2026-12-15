@@ -10,29 +10,6 @@
 
 ---
 
-## Table of Contents
-
-1. [Overview](#overview)
-2. [Project Objectives](#project-objectives)
-3. [Features](#features)
-4. [Technologies Used](#technologies-used)
-5. [UI/UX Design](#uiux-design)
-6. [Project Architecture](#project-architecture)
-7. [Installation](#installation)
-8. [Getting Started](#getting-started)
-9. [Project Structure](#project-structure)
-10. [Configuration](#configuration)
-11. [Screenshots & Preview](#screenshots--preview)
-12. [Video Presentation](#video-presentation)
-13. [Performance & Optimization](#performance--optimization)
-14. [Responsive Design](#responsive-design)
-15. [Security](#security)
-16. [Future Improvements](#future-improvements)
-17. [Author](#author)
-18. [License](#license)
-
----
-
 ## Overview
 
 **Sofrania** is a scroll-driven, fully interactive 3D web experience dedicated to Tunisian cuisine. The name comes from the *sofra*, the low shared table around which Tunisian families eat together.
@@ -411,22 +388,13 @@ Point your web server's document root to `public/`. Make sure `var/` is writable
 
 ## Screenshots & Preview
 
-No screenshots are included in the repository yet. To add some, place them in a `docs/screenshots/` folder and reference them here:
-
-```markdown
-![Hero](docs/screenshots/hero.png)
-![Dish chapter](docs/screenshots/chapter.png)
-![La sofra](docs/screenshots/sofra.png)
-![Menu](docs/screenshots/menu.png)
-```
-
-The most representative views are the hero, a dish chapter, the *La sofra* gallery, the menu grid, the detail window and the reservation form, on desktop and on mobile.
+Screenshots have not been added to this repository yet. To preview the project, run it locally as described in [Getting Started](#getting-started).
 
 ---
 
 ## Video Presentation
 
-No video presentation is available yet. A short screen recording of the scroll story, the dish interactions and the *La sofra* gallery would be the best way to present the project.
+No video presentation is currently available for this project.
 
 ---
 
@@ -481,14 +449,14 @@ No video presentation is available yet. A short screen recording of the scroll s
 - Add front-end tests (for example with Playwright) for the 3D interactions.
 - Add a `LICENSE` file.
 
----
-
 ## Author
 
-**Dhia Saied**
+**Dhia Eddine Saied** - Full Stack Developer and UI/UX Designer
 
----
+- GitHub: [@dhiasaied](https://github.com/dhiasaied)
+- LinkedIn: [saied-dhia](https://www.linkedin.com/in/saied-dhia/)
+- TikTok: [@devdhia](https://www.tiktok.com/@devdhia)
 
 ## License
 
-No license has been specified for this project yet. Until a license file is added, all rights are reserved by the author.
+© Dhia Eddine Saied — All Rights Reserved.
